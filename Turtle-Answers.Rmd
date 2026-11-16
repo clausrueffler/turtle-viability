@@ -107,7 +107,7 @@ The authors describe their method on page 1416, first column. This method is exa
 "The left eigenvector $\mathbf v$ can be found by applying the same procedure to the transposed matrix."
 
 ### 8
-**Compute the dominant eigenvalue $\lambda$ and additionally express it as $r$, the intrinsic rate of increase. How do you values compare to those reported by the authors? If your values differ, what do you think could be the reason?**
+**Compute the dominant eigenvalue $\lambda$ and additionally express it as $r$, the intrinsic rate of increase. How do your values compare to those reported by the authors? If your values differ, what do you think could be the reason?**
 
 ```{r}
 lambda <- time.series[1, length+1]/time.series[1, length] # ratio of population size at the end of the time series for age-class 1. This gives lambda
