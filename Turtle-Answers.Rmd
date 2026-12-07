@@ -121,10 +121,10 @@ These values for $\lambda$ and $r$ are equal to those given in the paper on page
 **Compute the stable stage distribution (called $\mathbf w$ in this paper). Present the result in a standardized manner such that its entries sum up to 1. Compare your result with the numbers given in Table 5 of the paper.**
 
 ```{r}
-total = sum(time.series[ , length+1]) # total population size at the end of the time series (i.e., the right eigenvector)
-rightEV = time.series[ , length+1]/total # Right eigenvector standardized such that its entries sum up to one. This vector represents proportions in the stable age distribution
+total <- sum(time.series[ , length+1]) # total population size at the end of the time series (i.e., the right eigenvector)
+rightEV <- time.series[ , length+1]/total # Right eigenvector standardized such that its entries sum up to one. This vector represents proportions in the stable age distribution
 
-rightEV # prints stable age distribution
+round(rightEV, 4) # rounded to four digits after the comma
 ```
 
 This is the same result as in the paper.
@@ -141,8 +141,8 @@ for (i in 1:length){
 }
 matplot(0:length, t(time.series.transpose), type="l", lty=1:3, col = 1, log="y", xlab = "year", ylab = "something that is NOT density")
 
-leftEV = time.series.transpose[ , length+1]/time.series.transpose[1, length+1] # left eigenvector containing reproductive values with the reproductive value for the first age-class standardized to 1
-leftEV
+leftEV <- time.series.transpose[ , length+1]/time.series.transpose[1, length+1] # left eigenvector containing reproductive values with the reproductive value for the first age-class standardized to 1
+round(leftEV, 1) # rounded to three digits after the comma
 ```
 
 This vector agrees with the vector given in Table 5.
@@ -157,8 +157,15 @@ outer.product <- outer(leftEV, rightEV)
 inner.product <- (rightEV %*% leftEV)[1]
 
 sensitivities <- outer.product/inner.product
-sensitivities # print sensitivities
+round(sensitivities, 4) # print sensitivities, rounded to three digits after the comma
 ```
+
+And here comes code that gives the sensitivity matrix, but with zero's at the positions where the population projection matrix has zero's.
+
+```{r}
+ifelse(M > 0, 1, 0) * round(sensitivities, 4)  
+```
+
 
 <!--
 ### 12
